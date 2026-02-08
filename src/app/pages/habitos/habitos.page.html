@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Hábitos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="createHabito()">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadHabitos($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list *ngIf="!loading; else loadingState">
+    <ion-item *ngFor="let habito of habitos">
+      <ion-label>
+        <h2>{{ habito.nombre }}</h2>
+        <p>{{ habito.descripcion }}</p>
+        <p>Frecuencia: {{ habito.frecuencia }}</p>
+        <p>Estado: {{ habito.estado }}</p>
+        <ion-progress-bar [value]="habito.progreso / 100"></ion-progress-bar>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button color="primary" fill="clear" (click)="editHabito(habito)">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button color="danger" fill="clear" (click)="deleteHabito(habito)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #loadingState>
+    <ion-spinner name="crescent" class="center-spinner"></ion-spinner>
+  </ng-template>
+</ion-content>

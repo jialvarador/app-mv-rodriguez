@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Objetivos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="createObjetivo()">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadObjetivos($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list *ngIf="!loading; else loadingState">
+    <ion-item *ngFor="let objetivo of objetivos">
+      <ion-label>
+        <h2>{{ objetivo.nombre }}</h2>
+        <p>{{ objetivo.descripcion }}</p>
+        <ion-badge>{{ objetivo.estado }}</ion-badge>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button color="primary" fill="clear" (click)="editObjetivo(objetivo)">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button color="danger" fill="clear" (click)="deleteObjetivo(objetivo)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #loadingState>
+    <ion-spinner name="crescent" class="center-spinner"></ion-spinner>
+  </ng-template>
+</ion-content>
